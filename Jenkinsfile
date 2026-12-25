@@ -21,7 +21,17 @@ pipeline {
                 sh 'mvn -B clean verify'
             }
         }
-
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                        mvn -B sonar:sonar \
+                          -Dsonar.projectKey=abidjan-tire-shop \
+                          -Dsonar.projectName="Abidjan Tire Shop"
+                    '''
+                }
+            }
+        }
         stage('Build Docker Image') {
             steps {
                 sh '''
