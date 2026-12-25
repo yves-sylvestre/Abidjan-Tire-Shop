@@ -25,13 +25,20 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     sh '''
-                        mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar \
+                        mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:34.224.102.236:sonar \
                           -Dsonar.projectKey=abidjan-tire-shop \
                           -Dsonar.projectName="Abidjan Tire Shop"
                     '''
                 }
             }
         }
+stage('Quality Gate') {
+    steps {
+        timeout(time: 5, unit: 'MINUTES') {
+            waitForQualityGate abortPipeline: true
+        }
+    }
+}
         stage('Build Docker Image') {
             steps {
                 sh '''
